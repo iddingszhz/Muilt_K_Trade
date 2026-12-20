@@ -1,0 +1,10 @@
+{
+  "source": "hithink-finance REST /api/a-share/prices/historical",
+  "adjust": "backward",
+  "price_basis": "后复权",
+  "fetched_at": "2026-12-16T15:31:19+08:00",
+  "display_price": 34.66,
+  "forward_nonpositive_bars": 77,
+  "note": "前复权序列有 77 根非正价格（累计分红所致），模型改用后复权；展示价格取前复权最新值",
+  "intraday_bar_dropped": false
+}

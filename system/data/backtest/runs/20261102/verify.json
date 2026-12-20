@@ -1,0 +1,502 @@
+{
+  "s01_z3": {
+    "accounting": [
+      true,
+      {
+        "final_cash": 141328.63,
+        "expect_cash": 141328.63,
+        "cash_diff": -0.0,
+        "sum_pnl": 41328.63,
+        "equity_delta": 41328.63,
+        "pnl_diff": 0.0
+      }
+    ],
+    "manual": [
+      true,
+      {
+        "sample": 10,
+        "errors": []
+      }
+    ],
+    "prefix": [
+      true,
+      {
+        "early_trades": 18,
+        "full_early": 18,
+        "mismatch": 0
+      }
+    ],
+    "cost": [
+      true,
+      {
+        "buy_fee_rate": 0.000273,
+        "sell_fee_rate": 0.001143,
+        "stamp_rate": 0.00086,
+        "buy_fee_yuan": 269.88,
+        "sell_fee_yuan": 291.47,
+        "tax_yuan": 886.03
+      }
+    ],
+    "rules": [
+      true,
+      {
+        "blocked_sell_days": 2,
+        "blocked_buy_days": 0,
+        "neg_cash": 0,
+        "bad_lot": 0,
+        "t1_violation": 0,
+        "forced_close": true
+      }
+    ]
+  },
+  "s01_r4": {
+    "accounting": [
+      true,
+      {
+        "final_cash": 123749.7,
+        "expect_cash": 123749.7,
+        "cash_diff": -0.0,
+        "sum_pnl": 23749.7,
+        "equity_delta": 23749.7,
+        "pnl_diff": 0.0
+      }
+    ],
+    "manual": [
+      true,
+      {
+        "sample": 10,
+        "errors": []
+      }
+    ],
+    "prefix": [
+      true,
+      {
+        "early_trades": 13,
+        "full_early": 13,
+        "mismatch": 0
+      }
+    ],
+    "cost": [
+      true,
+      {
+        "buy_fee_rate": 0.000276,
+        "sell_fee_rate": 0.001124,
+        "stamp_rate": 0.000843,
+        "buy_fee_yuan": 150.45,
+        "sell_fee_yuan": 159.58,
+        "tax_yuan": 480.28
+      }
+    ],
+    "rules": [
+      true,
+      {
+        "blocked_sell_days": 0,
+        "blocked_buy_days": 0,
+        "neg_cash": 0,
+        "bad_lot": 0,
+        "t1_violation": 0,
+        "forced_close": true
+      }
+    ]
+  },
+  "s01_ma60": {
+    "accounting": [
+      true,
+      {
+        "final_cash": 126776.74,
+        "expect_cash": 126776.74,
+        "cash_diff": 0.0,
+        "sum_pnl": 26776.74,
+        "equity_delta": 26776.74,
+        "pnl_diff": -0.0
+      }
+    ],
+    "manual": [
+      true,
+      {
+        "sample": 10,
+        "errors": []
+      }
+    ],
+    "prefix": [
+      true,
+      {
+        "early_trades": 61,
+        "full_early": 61,
+        "mismatch": 0
+      }
+    ],
+    "cost": [
+      true,
+      {
+        "buy_fee_rate": 0.000273,
+        "sell_fee_rate": 0.001126,
+        "stamp_rate": 0.000853,
+        "buy_fee_yuan": 871.96,
+        "sell_fee_yuan": 882.57,
+        "tax_yuan": 2751.73
+      }
+    ],
+    "rules": [
+      true,
+      {
+        "blocked_sell_days": 0,
+        "blocked_buy_days": 0,
+        "neg_cash": 0,
+        "bad_lot": 0,
+        "t1_violation": 0,
+        "forced_close": false
+      }
+    ]
+  },
+  "s02_ma_cross": {
+    "accounting": [
+      true,
+      {
+        "final_cash": 129553.04,
+        "expect_cash": 129553.04,
+        "cash_diff": 0.0,
+        "sum_pnl": 29553.04,
+        "equity_delta": 29553.04,
+        "pnl_diff": -0.0
+      }
+    ],
+    "manual": [
+      true,
+      {
+        "sample": 10,
+        "errors": []
+      }
+    ],
+    "prefix": [
+      true,
+      {
+        "early_trades": 49,
+        "full_early": 49,
+        "mismatch": 0
+      }
+    ],
+    "cost": [
+      true,
+      {
+        "buy_fee_rate": 0.000274,
+        "sell_fee_rate": 0.001114,
+        "stamp_rate": 0.000837,
+        "buy_fee_yuan": 622.71,
+        "sell_fee_yuan": 637.81,
+        "tax_yuan": 1929.43
+      }
+    ],
+    "rules": [
+      true,
+      {
+        "blocked_sell_days": 2,
+        "blocked_buy_days": 0,
+        "neg_cash": 0,
+        "bad_lot": 0,
+        "t1_violation": 0,
+        "forced_close": true
+      }
+    ]
+  },
+  "s03_donchian": {
+    "accounting": [
+      true,
+      {
+        "final_cash": 131091.68,
+        "expect_cash": 131091.68,
+        "cash_diff": -0.0,
+        "sum_pnl": 31091.68,
+        "equity_delta": 31091.68,
+        "pnl_diff": 0.0
+      }
+    ],
+    "manual": [
+      true,
+      {
+        "sample": 10,
+        "errors": []
+      }
+    ],
+    "prefix": [
+      true,
+      {
+        "early_trades": 10,
+        "full_early": 10,
+        "mismatch": 0
+      }
+    ],
+    "cost": [
+      true,
+      {
+        "buy_fee_rate": 0.000277,
+        "sell_fee_rate": 0.001104,
+        "stamp_rate": 0.000818,
+        "buy_fee_yuan": 171.18,
+        "sell_fee_yuan": 185.51,
+        "tax_yuan": 531.64
+      }
+    ],
+    "rules": [
+      true,
+      {
+        "blocked_sell_days": 0,
+        "blocked_buy_days": 1,
+        "neg_cash": 0,
+        "bad_lot": 0,
+        "t1_violation": 0,
+        "forced_close": false
+      }
+    ]
+  },
+  "s04_macd_div": {
+    "accounting": [
+      true,
+      {
+        "final_cash": 89567.33,
+        "expect_cash": 89567.33,
+        "cash_diff": 0.0,
+        "sum_pnl": -10432.67,
+        "equity_delta": -10432.67,
+        "pnl_diff": 0.0
+      }
+    ],
+    "manual": [
+      true,
+      {
+        "sample": 6,
+        "errors": []
+      }
+    ],
+    "prefix": [
+      true,
+      {
+        "early_trades": 1,
+        "full_early": 1,
+        "mismatch": 0
+      }
+    ],
+    "cost": [
+      true,
+      {
+        "buy_fee_rate": 0.000283,
+        "sell_fee_rate": 0.001128,
+        "stamp_rate": 0.000818,
+        "buy_fee_yuan": 31.1,
+        "sell_fee_yuan": 31.0,
+        "tax_yuan": 81.57
+      }
+    ],
+    "rules": [
+      true,
+      {
+        "blocked_sell_days": 0,
+        "blocked_buy_days": 0,
+        "neg_cash": 0,
+        "bad_lot": 0,
+        "t1_violation": 0,
+        "forced_close": false
+      }
+    ]
+  },
+  "s05_rsi_rev": {
+    "accounting": [
+      true,
+      {
+        "final_cash": 110384.78,
+        "expect_cash": 110384.78,
+        "cash_diff": 0.0,
+        "sum_pnl": 10384.78,
+        "equity_delta": 10384.78,
+        "pnl_diff": 0.0
+      }
+    ],
+    "manual": [
+      true,
+      {
+        "sample": 9,
+        "errors": []
+      }
+    ],
+    "prefix": [
+      true,
+      {
+        "early_trades": 2,
+        "full_early": 2,
+        "mismatch": 0
+      }
+    ],
+    "cost": [
+      true,
+      {
+        "buy_fee_rate": 0.000274,
+        "sell_fee_rate": 0.001041,
+        "stamp_rate": 0.000754,
+        "buy_fee_yuan": 46.71,
+        "sell_fee_yuan": 51.93,
+        "tax_yuan": 136.58
+      }
+    ],
+    "rules": [
+      true,
+      {
+        "blocked_sell_days": 0,
+        "blocked_buy_days": 0,
+        "neg_cash": 0,
+        "bad_lot": 0,
+        "t1_violation": 0,
+        "forced_close": false
+      }
+    ]
+  },
+  "s06_rsi45": {
+    "accounting": [
+      true,
+      {
+        "final_cash": 145036.61,
+        "expect_cash": 145036.61,
+        "cash_diff": 0.0,
+        "sum_pnl": 45036.61,
+        "equity_delta": 45036.61,
+        "pnl_diff": -0.0
+      }
+    ],
+    "manual": [
+      true,
+      {
+        "sample": 10,
+        "errors": []
+      }
+    ],
+    "prefix": [
+      true,
+      {
+        "early_trades": 16,
+        "full_early": 16,
+        "mismatch": 0
+      }
+    ],
+    "cost": [
+      true,
+      {
+        "buy_fee_rate": 0.000273,
+        "sell_fee_rate": 0.001151,
+        "stamp_rate": 0.000868,
+        "buy_fee_yuan": 233.54,
+        "sell_fee_yuan": 253.99,
+        "tax_yuan": 781.86
+      }
+    ],
+    "rules": [
+      true,
+      {
+        "blocked_sell_days": 2,
+        "blocked_buy_days": 0,
+        "neg_cash": 0,
+        "bad_lot": 0,
+        "t1_violation": 0,
+        "forced_close": true
+      }
+    ]
+  },
+  "s06_rsi45_ma200": {
+    "accounting": [
+      true,
+      {
+        "final_cash": 125528.82,
+        "expect_cash": 125528.82,
+        "cash_diff": 0.0,
+        "sum_pnl": 25528.82,
+        "equity_delta": 25528.82,
+        "pnl_diff": -0.0
+      }
+    ],
+    "manual": [
+      true,
+      {
+        "sample": 9,
+        "errors": []
+      }
+    ],
+    "prefix": [
+      true,
+      {
+        "early_trades": 4,
+        "full_early": 4,
+        "mismatch": 0
+      }
+    ],
+    "cost": [
+      true,
+      {
+        "buy_fee_rate": 0.000279,
+        "sell_fee_rate": 0.001175,
+        "stamp_rate": 0.000892,
+        "buy_fee_yuan": 46.67,
+        "sell_fee_yuan": 54.55,
+        "tax_yuan": 171.95
+      }
+    ],
+    "rules": [
+      true,
+      {
+        "blocked_sell_days": 0,
+        "blocked_buy_days": 0,
+        "neg_cash": 0,
+        "bad_lot": 0,
+        "t1_violation": 0,
+        "forced_close": false
+      }
+    ]
+  },
+  "s06_rsi65add": {
+    "accounting": [
+      true,
+      {
+        "final_cash": 105001.97,
+        "expect_cash": 105001.97,
+        "cash_diff": -0.0,
+        "sum_pnl": 5001.97,
+        "equity_delta": 5001.97,
+        "pnl_diff": 0.0
+      }
+    ],
+    "manual": [
+      true,
+      {
+        "sample": 10,
+        "errors": []
+      }
+    ],
+    "prefix": [
+      true,
+      {
+        "early_trades": 16,
+        "full_early": 16,
+        "mismatch": 0
+      }
+    ],
+    "cost": [
+      true,
+      {
+        "buy_fee_rate": 0.000274,
+        "sell_fee_rate": 0.001124,
+        "stamp_rate": 0.000842,
+        "buy_fee_yuan": 264.66,
+        "sell_fee_yuan": 273.83,
+        "tax_yuan": 818.55
+      }
+    ],
+    "rules": [
+      true,
+      {
+        "blocked_sell_days": 4,
+        "blocked_buy_days": 0,
+        "neg_cash": 0,
+        "bad_lot": 0,
+        "t1_violation": 0,
+        "forced_close": true
+      }
+    ]
+  }
+}

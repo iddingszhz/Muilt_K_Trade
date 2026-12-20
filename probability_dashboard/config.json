@@ -1,0 +1,124 @@
+{
+  "version": "0.1.0",
+  "updated": "2026-12-14",
+  "note": "所有参数均为【待用户确认的默认值】，见 docs/06_open_questions.md。改动此文件后需重跑 run.py。",
+  "symbols": [
+    {
+      "code": "002241",
+      "name": "歌尔股份",
+      "ths": "002241.SZ",
+      "board": "主板"
+    },
+    {
+      "code": "002475",
+      "name": "立讯精密",
+      "ths": "002475.SZ",
+      "board": "主板"
+    },
+    {
+      "code": "300390",
+      "name": "天华新能",
+      "ths": "300390.SZ",
+      "board": "创业板"
+    }
+  ],
+  "event": {
+    "basis": "excess",
+    "benchmark": "000001.SH",
+    "horizons": [
+      1,
+      5,
+      10,
+      20
+    ],
+    "thresholds": {
+      "1": 0.01,
+      "5": 0.02,
+      "10": 0.03,
+      "20": 0.045
+    },
+    "price_basis": "前复权",
+    "price_field": "close",
+    "definition_note": "r_excess = 个股h日收益 − 上证指数同期收益；r_excess > +threshold 记为跑赢，< -threshold 记为跑输，其余为持平。三分类互斥且穷尽。"
+  },
+  "market_index": {
+    "code": "000001.SH",
+    "name": "上证指数",
+    "note": "同时作为事件定义的基准；优先取东财长历史，失败回退同花顺近5年"
+  },
+  "costs": {
+    "commission_rate": 0.00025,
+    "commission_min": 5.0,
+    "transfer_rate": 1e-05,
+    "stamp_rate_now": 0.0005,
+    "stamp_rate_old": 0.001,
+    "stamp_switch_date": "2023-08-28",
+    "slippage_rate": 0.0005,
+    "lot": 100,
+    "note": "与 system/scripts/backtest/engine.py 口径一致；滑点 5bp/边为新增假设，待确认。"
+  },
+  "constraints": {
+    "principal": 100000.0,
+    "max_position_pct": 0.25,
+    "max_portfolio_drawdown_pct": 0.15,
+    "risk_budget_per_trade_pct": 0.02,
+    "note": "本金取回测引擎 INIT_CASH=100000；单标的上限 25% 为默认假设，待确认。"
+  },
+  "model": {
+    "model_id": "mlr_v1",
+    "version": "1.0.0",
+    "type": "multinomial_logistic_regression",
+    "l2": 0.3,
+    "learning_rate": 0.08,
+    "epochs": 400,
+    "min_train_samples": 500,
+    "refit_every": 20,
+    "warmup_bars": 120,
+    "feature_version": "feat_v1",
+    "seed": 20261207,
+    "l2_sensitivity_grid": [
+      0.02,
+      0.1,
+      0.3,
+      1.0
+    ],
+    "selection_rule": "主用模型 = 样本外 Brier 最低者。切换出 M0 需满足：Brier 低于基准，且circular block bootstrap（块长 = horizon，4000 轮）的 5% 分位 > 0；M1 另需差值 > 0.002。iid 重抽样不作为升级依据 —— 标签按 horizon 前视生成、区间互相重叠，有效独立样本仅 n/horizon，iid 会低估方差、把噪声判成显著。未通过则主用 M0 基准率，M2 概率仅作参考。",
+    "note": "无第三方 ML 库，numpy 实现 softmax 回归 + 全批量梯度下降（确定性，可复现）。"
+  },
+  "calibration": {
+    "bins": 10,
+    "ece_pass_threshold": 0.05,
+    "min_samples_for_pass": 300,
+    "bootstrap": {
+      "method": "circular_block",
+      "block_length": "= horizon",
+      "rounds": 4000,
+      "seed": 7,
+      "note": "块长等于标签前视跨度，覆盖重叠区间；iid 结果保留在 validation.bootstrap_iid 仅作对照。"
+    }
+  },
+  "decision": {
+    "scenario_shifts": {
+      "pessimistic": -0.15,
+      "optimistic": 0.15
+    },
+    "stress_jump": -0.095,
+    "prob_perturbation": 0.05,
+    "horizon_for_decision": 5,
+    "lambda_risk": 0.3,
+    "lambda_grid": [
+      0.1,
+      0.3,
+      0.5
+    ],
+    "note": "效用 = 头寸×期望收益 − 交易成本 − λ×头寸×σ，除以本金。λ=0.3 为用户确认的保守口径；λ 扫描结果若改变最优行动，则判定决策对风险偏好敏感。"
+  },
+  "uncertainty": {
+    "method": "dirichlet_posterior_interval",
+    "kappa": 100.0,
+    "n_eff_rule": "train_n / horizon",
+    "z": 1.96,
+    "low_discrimination_rule": "|p_up - p_down| < 0.02 或 entropy > 1.05",
+    "note": "区间只表达不确定性，不改变点估计；区间重叠时不解读方向差异。"
+  }
+}

@@ -1,0 +1,23 @@
+# 系统与工具缓存
+__pycache__/
+*.pyc
+.DS_Store
+.pytest_cache/
+.pytest_tmp/
+.playwright-cli/
+.workbuddy/
+.workbuddy-ai/
+
+# 本地运行时凭据（含 webhook key / API key，切勿入仓库）
+trading/config/推送配置.json
+**/credentials.env
+*.local
+
+# 服务日志（含本机路径与运行痕迹）
+system/data/服务日志/
+
+# 归档 / 分析交付 为本地产出，默认不入库；占位文件保留
+archive/*
+!archive/.gitkeep
+analysis/*
+!analysis/.gitkeep

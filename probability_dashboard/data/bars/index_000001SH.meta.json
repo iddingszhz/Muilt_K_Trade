@@ -1,0 +1,7 @@
+{
+  "source": "eastmoney push2his /api/qt/stock/kline/get（不复权指数）",
+  "adjust": "none",
+  "name": "上证指数",
+  "fetched_at": "2026-12-16T15:31:20+08:00",
+  "intraday_bar_dropped": false
+}

@@ -1,0 +1,5 @@
+{
+  "wecom_webhook_url": "",
+  "feishu_webhook_url": "",
+  "_说明": "任一填入即启用对应通道，两个都填则同一条摘要双发。企微：群设置→群机器人→添加→Webhook 地址；飞书：群设置→群机器人→添加自定义机器人→Webhook 地址。含真实 key 的文件名去掉 .example，且已加入 .gitignore 不入仓库。"
+}

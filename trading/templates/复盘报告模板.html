@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>盘后复盘报告 {{DATE}}</title>
+<script src="../templates/chart.umd.min.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: #f0f2f5; color: #1a1a2e; line-height: 1.6; }
+  .container { max-width: 1080px; margin: 0 auto; padding: 20px; }
+  .header { text-align: center; padding: 24px 0 16px; }
+  .header h1 { font-size: 26px; color: #16213e; margin-bottom: 6px; }
+  .header p { font-size: 14px; color: #666; }
+
+  .score-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 24px; }
+  .score-card { background: white; border-radius: 12px; padding: 16px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+  .score-card .label { font-size: 12px; color: #888; margin-bottom: 4px; }
+  .score-card .value { font-size: 28px; font-weight: 700; }
+  .score-card .sub { font-size: 11px; color: #999; margin-top: 2px; }
+
+  .chart-card { background: white; border-radius: 14px; padding: 22px 24px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+  .chart-card h2 { font-size: 17px; color: #16213e; margin-bottom: 4px; }
+  .chart-card .sub { font-size: 13px; color: #888; margin-bottom: 16px; }
+  .chart-wrapper { position: relative; width: 100%; height: 320px; }
+
+  .dual-chart { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+  .text-card { background: white; border-radius: 14px; padding: 22px 24px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+  .text-card h2 { font-size: 17px; color: #16213e; margin-bottom: 14px; border-left: 4px solid #3b82f6; padding-left: 10px; }
+
+  .indicator-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; margin: 12px 0; }
+  .indicator-item { background: #f8fafc; border-radius: 8px; padding: 12px 16px; }
+  .indicator-item h4 { font-size: 14px; color: #374151; margin-bottom: 6px; }
+  .indicator-item .vals { display: flex; gap: 12px; flex-wrap: wrap; }
+  .indicator-item .vals span { font-size: 13px; color: #6b7280; }
+  .up { color: #059669; font-weight: 600; }
+  .down { color: #dc2626; font-weight: 600; }
+
+  .section-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+  .event-list { list-style: none; padding: 0; }
+  .event-list li { padding: 8px 12px; border-bottom: 1px solid #f1f5f9; font-size: 13px; display: flex; align-items: center; gap: 8px; }
+  .evt-good::before { content: '🟢'; }
+  .evt-bad::before { content: '🔴'; }
+  .evt-neutral::before { content: '⚪'; }
+
+  .verdict-box { background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 10px; padding: 14px 18px; margin-top: 12px; }
+  .verdict-box strong { color: #0369a1; font-size: 14px; }
+  .verdict-box p { font-size: 13.5px; color: #334155; margin-top: 6px; }
+
+  .disclaimer { text-align: center; font-size: 12px; color: #94a3b8; padding: 20px; border-top: 1px solid #e5e7eb; margin-top: 24px; }
+
+  @media (max-width: 768px) {
+    .score-grid, .dual-chart, .section-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="header">
+  <h1>📊 A股收盘复盘报告</h1>
+  <p>{{DATE}} | 生成时间: {{TIME}}</p>
+</div>
+
+<div class="chart-card">
+  <h2>📈 大盘指数表现</h2>
+  <div class="chart-wrapper">
+    <canvas id="indexChart"></canvas>
+  </div>
+</div>
+
+<div class="chart-card">
+  <h2>🔄 多空综合评分</h2>
+  <p class="sub">技术面 / 基本面 / 消息面 / 情绪面 / 风险面</p>
+  <div class="chart-wrapper" style="height:300px;">
+    <canvas id="radarChart"></canvas>
+  </div>
+</div>
+
+<div class="text-card">
+  <h2>📝 综合研判</h2>
+  <div class="verdict-box">
+    <strong>⚖️ 市场判断：</strong>
+    <p>{{VERDICT}}</p>
+  </div>
+</div>
+
+<div class="section-grid">
+  <div class="text-card">
+    <h2>📌 核心观察</h2>
+    <ul class="event-list">
+      {{OBSERVATIONS}}
+    </ul>
+  </div>
+  <div class="text-card">
+    <h2>⚠️ 重点关注</h2>
+    <ul class="event-list">
+      {{RISKS}}
+    </ul>
+  </div>
+</div>
+
+<div class="disclaimer">
+  *本报告由 AI 聚合多维度数据生成，仅供参考，不构成投资建议。<br>
+  数据来源：akshare（东方财富/新浪）+ 国泰海通金融数据 + 题材猎手（事件→题材→个股映射）
+</div>
+
+</div>
+
+<script>
+new Chart(document.getElementById('indexChart'), {
+  type: 'bar',
+  data: {
+    labels: [{{INDEX_LABELS}}],
+    datasets: [{
+      label: '涨跌幅 %',
+      data: [{{INDEX_CHANGES}}],
+      backgroundColor: [{{INDEX_COLORS}}],
+      borderWidth: 0,
+      borderRadius: 4
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    scales: {
+      y: { ticks: { callback: v => v + '%' } }
+    },
+    plugins: {
+      legend: { display: false }
+    }
+  }
+});
+
+new Chart(document.getElementById('radarChart'), {
+  type: 'radar',
+  data: {
+    labels: ['技术面', '基本面', '消息面', '情绪面', '风险面'],
+    datasets: [{
+      label: '市场评分',
+      data: [{{RADAR_DATA}}],
+      borderColor: '#3b82f6',
+      backgroundColor: 'rgba(59,130,246,0.1)',
+      pointBackgroundColor: '#3b82f6',
+      borderWidth: 2,
+      pointRadius: 5
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    scales: {
+      r: { min: 0, max: 10, ticks: { stepSize: 2 }, pointLabels: { font: { size: 13, weight: 500 } } }
+    },
+    plugins: {
+      legend: { display: false }
+    }
+  }
+});
+</script>
+</body>
+</html>

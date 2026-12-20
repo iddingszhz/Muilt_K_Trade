@@ -1,0 +1,134 @@
+{
+  "version": "1.2",
+  "updated": "2026-01-01T00:00:00+08:00",
+  "purpose": "全项目唯一的持仓 / 退出安排 / 决策来源。第一页、第二页、第三页、mtf_state 只读本文件，不再各自硬编码。",
+  "code": "002241",
+  "name": "歌尔股份",
+  "analysis_date": "2026-01-01",
+  "price_at_ruling": 20.0,
+  "price_note": "示例数据。fork 后请通过 update.py --持仓 设置你自己的持仓。",
+  "position": {
+    "shares": 1000,
+    "cost": 20.0,
+    "status": "EXAMPLE",
+    "as_of": "2026-01-01T00:00:00+08:00",
+    "status_note": "示例持仓。fork 后运行 python3 update.py --持仓 你的股数@你的成本 覆盖本文件。",
+    "pnl": {
+      "cost_amount": 20000.0,
+      "market_value": 20000.0,
+      "unrealized_pnl": 0.0,
+      "unrealized_pnl_pct": 0.0,
+      "breakeven_gain_pct": 0.0,
+      "position_pct_of_principal": 20.0,
+      "note": "成本价仅用于损益计算，禁止作为目标价 / 赔率 / 止损 / 回补条件的决策输入。",
+      "price_source": "示例数据"
+    },
+    "history": [
+      {
+        "date": "2026-01-01",
+        "shares": 1000,
+        "cost": 20.0,
+        "note": "示例初始化条目"
+      }
+    ]
+  },
+  "decision": {
+    "action": "HOLD",
+    "action_cn": "示例决策：持有观察。fork 后请按自己的分析重新裁决。",
+    "target_shares": 1000,
+    "confidence": 5.0,
+    "decided_at": "2026-01-01T00:00:00+08:00",
+    "adopted_at": "2026-01-01T00:00:00+08:00",
+    "source": "示例数据",
+    "source_run": "example",
+    "basis": "这是示例决策文本。请替换为你自己的多 Agent 分析结论。",
+    "window_start": "2026-01-01T00:00:00+08:00",
+    "window_end": "2026-01-31T15:00:00+08:00",
+    "absolute_end": "2026-02-28T15:00:00+08:00",
+    "window_note": "示例窗口。",
+    "quantity_basis": "EXAMPLE",
+    "quantity_note": "示例数据",
+    "note": "示例决策。",
+    "hard_constraints": [
+      "示例：禁止无规则加仓 / 补仓 / 融资买入",
+      "示例：禁止以成本价或「回本」作为决策参照"
+    ],
+    "ladder": [
+      {
+        "id": "L1",
+        "kind": "execution",
+        "trigger": "示例触发条件",
+        "action": "示例动作"
+      }
+    ],
+    "event_nodes": ["示例事件节点"],
+    "user_override": {
+      "at": null,
+      "reason": null
+    },
+    "status": "ACTIVE",
+    "status_history": [
+      {
+        "at": "2026-01-01T00:00:00+08:00",
+        "from": null,
+        "to": "ACTIVE",
+        "by": "EXAMPLE_INIT",
+        "note": "示例初始化"
+      }
+    ]
+  },
+  "previous_decision": {
+    "status": "NONE",
+    "action": "NONE",
+    "target_shares": 0,
+    "decided_at": null,
+    "source": null,
+    "why_expired": "示例：无历史裁决。"
+  },
+  "exit": {
+    "mode": "CONDITIONAL_HOLD",
+    "price_floor": null,
+    "price_floor_note": "示例数据，无价格下限。",
+    "risk_red_line": 19.0,
+    "risk_red_line_rule": "示例：本金 100000 × 单笔亏损 2% = 2000 元；1000 股 → 红线价 = 20.00 − 2000/1000 = 18.00（示例值）。",
+    "structure_stop": 18.5,
+    "structure_stop_rule": "示例结构止损位。",
+    "notice_line": 18.5,
+    "notice_line_rule": "示例通知线。",
+    "risk_red_line_note": "示例数据。"
+  },
+  "price_caliber_rule": "示例：指标用前复权连续序列；价位用不复权市场真实成交价。",
+  "target1": 22.0,
+  "target1_rule": "示例目标价。",
+  "new_entry_stop": 18.0,
+  "new_entry_stop_rule": "示例再入场止损。",
+  "lifeline": 17.5,
+  "lifeline_rule": "示例生命线。",
+  "risk": {
+    "account_principal": 100000,
+    "single_stock_cap": 0.2,
+    "single_trade_loss_cap": 0.02,
+    "daily_loss_cap": 0.03,
+    "loss_budget_total": 2000.0,
+    "loss_budget_used": 0.0,
+    "loss_budget_remaining": 2000.0,
+    "market_env_cap": 0.2,
+    "market_env_state": "示例",
+    "source": "trading/config/账户配置.md + trading/config/交易习惯.md"
+  },
+  "mtf_gate": {
+    "state": "NEUTRAL",
+    "M": 0,
+    "W": 0,
+    "D": 0,
+    "triple_bear": false,
+    "cap": 0.2,
+    "rr": 1.0,
+    "action": "示例",
+    "note": "示例数据。",
+    "source": "system/data/kline_cache/002241/mtf_state.json"
+  },
+  "conflict_note": "示例数据：无冲突。",
+  "schema_version": "1.3",
+  "decision_history": []
+}

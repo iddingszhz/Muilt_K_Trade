@@ -1,0 +1,43 @@
+{
+  "trades": 120,
+  "wins": 53,
+  "losses": 67,
+  "win_rate": 0.4417,
+  "avg_win": 1784.37,
+  "avg_loss": -970.43,
+  "profit_factor": 1.8387,
+  "expectancy": 246.28,
+  "gross_win": 94571.86,
+  "gross_loss": 65018.81,
+  "net_pnl": 29553.04,
+  "total_return": 0.29553,
+  "cagr": 0.026321,
+  "max_drawdown": 0.127589,
+  "sharpe": 0.438,
+  "avg_bars_held": 9.7,
+  "days_in_market": 1160,
+  "time_in_market": 0.4793,
+  "total_fee": 3189.96,
+  "turnover": 4575337.0,
+  "fee_ratio": 0.000697,
+  "final_equity": 129553.04,
+  "years": 9.97,
+  "forced_close": true,
+  "blocked_buy_days": 0,
+  "bh_full": {
+    "shares": 7300,
+    "entry_price": 13.575,
+    "final_equity": 162352.73,
+    "total_return": 0.623527,
+    "cagr": 0.049828,
+    "max_drawdown": 0.755798
+  },
+  "bh_20pct": {
+    "shares": 1000,
+    "entry_price": 13.575,
+    "final_equity": 111957.81,
+    "total_return": 0.119578,
+    "cagr": 0.011398,
+    "max_drawdown": 0.373731
+  }
+}

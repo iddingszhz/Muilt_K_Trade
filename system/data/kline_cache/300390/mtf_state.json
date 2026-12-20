@@ -1,0 +1,367 @@
+{
+  "code": "300390.SZ",
+  "name": "天华新能",
+  "date": "2026-11-26",
+  "price": 30.44,
+  "monthly": {
+    "M": 0,
+    "label": "震荡",
+    "score": -1,
+    "votes": [
+      "Donchian≤0.3",
+      "MA12斜率向上",
+      "MACD柱为负"
+    ],
+    "donchian_pct": 0.026,
+    "ma12": 62.54,
+    "ma24": 42.26,
+    "ma12_slope_pct": 10.53,
+    "macd_hist": -2.886,
+    "structure": "HH/HL",
+    "structure_detail": {
+      "highs": [
+        24.7,
+        64.99,
+        119.06
+      ],
+      "lows": [
+        20.6,
+        16.46,
+        42.89
+      ],
+      "consistent": false
+    },
+    "triple_bear": false,
+    "close": 33.64,
+    "price_now": 30.44,
+    "last_date": "2026-10-30",
+    "frozen": true,
+    "confirmed": false,
+    "bars": 119
+  },
+  "weekly": {
+    "W": -1,
+    "W_raw": -1,
+    "label": "弱空",
+    "ema20": 48.42,
+    "ema50": 52.89,
+    "ema_arr": "空头",
+    "ema_spread_pct": -8.45,
+    "adx": 24.78,
+    "atr": 8.02,
+    "structure": "LH/LL",
+    "structure_detail": {
+      "highs": [
+        100.98,
+        70.8
+      ],
+      "lows": [
+        77.31,
+        50.74
+      ],
+      "consistent": true
+    },
+    "donchian20": 0.014,
+    "close": 30.44,
+    "last_date": "2026-11-26",
+    "confirmed": false,
+    "bar_progress": 0.8,
+    "hysteresis": null,
+    "latch": null,
+    "downgrade": null,
+    "latch_week": "2026W48",
+    "latch_changes": 0,
+    "bars": 510
+  },
+  "daily": {
+    "D": -1,
+    "label": "空头结构",
+    "close": 30.44,
+    "ma20": 35.31,
+    "ma60": 45.1,
+    "atr": 2.04,
+    "atr_pct": 6.71,
+    "macd_dif": -3.069,
+    "macd_dea": -2.915,
+    "macd_hist": -0.309,
+    "rsi14": 28.15,
+    "structure": "LH/LL",
+    "structure_detail": {
+      "highs": [
+        54.96,
+        52.08,
+        43.11
+      ],
+      "lows": [
+        47.86,
+        35.72,
+        33.13
+      ],
+      "consistent": true
+    },
+    "last_date": "2026-11-26",
+    "confirmed": false,
+    "provisional": true,
+    "bars": 702
+  },
+  "m30": {
+    "T": 0,
+    "label": "震荡",
+    "close": 30.44,
+    "ema20": 31.38,
+    "ema60": 32.97,
+    "ema_arr": "空头",
+    "ema_spread_pct": -4.84,
+    "macd_dif": -0.718,
+    "macd_dea": -0.586,
+    "macd_hist": -0.264,
+    "rsi14": 33.4,
+    "atr": 0.57,
+    "atr_pct": 1.86,
+    "structure": "混浊",
+    "structure_detail": {
+      "highs": [
+        35.27,
+        34.43,
+        33.84
+      ],
+      "lows": [
+        33.65,
+        30.77,
+        30.88
+      ],
+      "consistent": false
+    },
+    "today_high": 30.7,
+    "today_low": 29.97,
+    "prev_close": 29.88,
+    "levels": [
+      {
+        "p": 34.43,
+        "note": "30分钟 摆动高点"
+      },
+      {
+        "p": 33.84,
+        "note": "30分钟 摆动高点"
+      },
+      {
+        "p": 30.88,
+        "note": "30分钟 摆动低点"
+      },
+      {
+        "p": 30.77,
+        "note": "30分钟 摆动低点"
+      },
+      {
+        "p": 30.7,
+        "note": "30分钟 当日最高"
+      },
+      {
+        "p": 29.97,
+        "note": "30分钟 当日最低"
+      },
+      {
+        "p": 29.88,
+        "note": "30分钟 昨收"
+      }
+    ],
+    "last_date": "2026-11-26 10:30",
+    "confirmed": true,
+    "bar_progress": 0.567,
+    "bars": 1970
+  },
+  "m30_error": null,
+  "levels": [
+    {
+      "p": 29.86,
+      "tf": "M",
+      "kind": "支撑",
+      "note": "月线 12 月最低"
+    },
+    {
+      "p": 29.86,
+      "tf": "W",
+      "kind": "支撑",
+      "note": "周线 30 周最低"
+    },
+    {
+      "p": 29.86,
+      "tf": "D",
+      "kind": "支撑",
+      "note": "日线 60 日最低"
+    },
+    {
+      "p": 33.13,
+      "tf": "D",
+      "kind": "结构",
+      "note": "日线摆动低点"
+    },
+    {
+      "p": 35.31,
+      "tf": "D",
+      "kind": "均线",
+      "note": "日线 MA20"
+    },
+    {
+      "p": 35.72,
+      "tf": "D",
+      "kind": "结构",
+      "note": "日线摆动低点"
+    },
+    {
+      "p": 42.26,
+      "tf": "M",
+      "kind": "均线",
+      "note": "月线 MA24（两年线）"
+    },
+    {
+      "p": 43.11,
+      "tf": "D",
+      "kind": "结构",
+      "note": "日线摆动高点"
+    },
+    {
+      "p": 45.1,
+      "tf": "D",
+      "kind": "均线",
+      "note": "日线 MA60"
+    },
+    {
+      "p": 47.86,
+      "tf": "D",
+      "kind": "结构",
+      "note": "日线摆动低点"
+    },
+    {
+      "p": 48.42,
+      "tf": "W",
+      "kind": "均线",
+      "note": "周线 EMA20"
+    },
+    {
+      "p": 52.08,
+      "tf": "D",
+      "kind": "结构",
+      "note": "日线摆动高点"
+    },
+    {
+      "p": 52.89,
+      "tf": "W",
+      "kind": "均线",
+      "note": "周线 EMA50"
+    },
+    {
+      "p": 54.96,
+      "tf": "D",
+      "kind": "结构",
+      "note": "日线摆动高点"
+    },
+    {
+      "p": 62.54,
+      "tf": "M",
+      "kind": "均线",
+      "note": "月线 MA12（年线）"
+    },
+    {
+      "p": 65.94,
+      "tf": "D",
+      "kind": "压力",
+      "note": "日线 60 日最高"
+    },
+    {
+      "p": 119.06,
+      "tf": "M",
+      "kind": "压力",
+      "note": "月线 12 月最高"
+    },
+    {
+      "p": 119.06,
+      "tf": "W",
+      "kind": "压力",
+      "note": "周线 30 周最高"
+    }
+  ],
+  "adjudication": {
+    "steps": [
+      {
+        "step": "Step 1 · 硬闸门",
+        "result": "PASS",
+        "detail": "M=0（震荡）、W=-1（弱空），无硬否决",
+        "conclusion": "放行至 Step 2",
+        "cap": 1.0
+      },
+      {
+        "step": "Step 2 · 方向与时机",
+        "result": "W=-1 × D=-1 → 0.0",
+        "detail": "方向由周线定（弱空），日线只做时机开关（空头结构）",
+        "conclusion": "方向或时机不成立，不开仓",
+        "coef": 0.0,
+        "rr_min": 2.0
+      },
+      {
+        "step": "Step 3 · 乘数链",
+        "result": "0.0 × M乘数 0.7 × 透支 1.0 = 0.0",
+        "detail": "周线 Donchian20=0.014，偏离 EMA20 -2.24×周ATR→ 未触发透支",
+        "conclusion": "仓位系数 0.0（上限 1.0）",
+        "size_coef": 0.0
+      },
+      {
+        "step": "Step 4 · 盈亏比门槛",
+        "result": "R/R = 1.03（门槛 2.0）",
+        "detail": "入场 30.44 / 止损 27.82（月线 12 月最低 −1×ATR） / T1 33.13 / T2 119.06",
+        "conclusion": "不达标，放弃该信号",
+        "rr": 1.03,
+        "rr_ok": false
+      }
+    ],
+    "gate": "PASS",
+    "action": "放行至 Step 2",
+    "cap": 1.0,
+    "w_coef": 0.0,
+    "m_mult": 0.7,
+    "overdraft": false,
+    "overdraft_mult": 1.0,
+    "size_coef": 0.0,
+    "rr_min": 2.0,
+    "rr_ok": false,
+    "stop": 27.82,
+    "stop_dist_pct": 8.61,
+    "t1": 33.13,
+    "t2": 119.06,
+    "rr": 1.03,
+    "too_far": false,
+    "weekly_atr": 8.02,
+    "stop_anchor": {
+      "p": 29.86,
+      "tf": "M",
+      "kind": "支撑",
+      "note": "月线 12 月最低"
+    },
+    "stop_anchor_src": "月线 12 月最低",
+    "nearest_support": {
+      "p": 29.86,
+      "tf": "M",
+      "kind": "支撑",
+      "note": "月线 12 月最低"
+    },
+    "nearest_resistance": {
+      "p": 33.13,
+      "tf": "D",
+      "kind": "结构",
+      "note": "日线摆动低点"
+    },
+    "provisional": true,
+    "price_basis": "盘中价（当日未收盘）"
+  },
+  "holdings": null,
+  "conflicts": [
+    "月线为未完成 bar，M 冻结于 2026-10-30 收盘口径",
+    "日线当日未收盘（现价 30.44），D=-1 与止损/盈亏比均为盘中口径，15:00 后须重新判定",
+    "盈亏比 1.03:1 低于门槛 2.0:1，即使方向成立也不入场"
+  ],
+  "regime_watch": 0,
+  "provisional": true,
+  "price_basis": "盘中价（当日未收盘）",
+  "action": "放行至 Step 2",
+  "size_coef": 0.0
+}
